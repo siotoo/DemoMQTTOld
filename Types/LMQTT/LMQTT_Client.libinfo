@@ -1,0 +1,10 @@
+﻿LibraryType:
+  Guid: fdbffad5-934b-4771-b1a7-76605588493b
+  Comment:
+    de-DE: '2019-08-12: First released version'
+LibraryVersion:
+  VersionNumber: 4.0.5
+  Author: Admin
+  IsDefault: true
+  Comment:
+    en-US: Fixed ActivateSecureConn reset

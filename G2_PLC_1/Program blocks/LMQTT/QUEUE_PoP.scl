@@ -1,0 +1,86 @@
+﻿FUNCTION "QUEUE_PoP" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      PopError : Bool;
+      PopStatus : Word;
+      PopSubStatus : Word;
+      DummyCount : DInt;
+      DummyEmpty : Bool;
+      TriggerPublish : Bool;
+   END_VAR
+
+
+BEGIN
+	IF ("MQTT_instance_Runtime".output.status = WORD#16#7004) AND "MQTT_Internal".subscribeComplete THEN
+	    // only called AFTER we confirmed MQTT client is connected!
+	    IF NOT "MQTT_Internal".FIFO_QEUE.PublishingActive THEN
+	        // Are there pending entries in the FIFO?
+	        IF "LGF_FIFO_DB".elementCount > 0 THEN
+	            // Pop the next FIFO element into CurrentPublishEvent
+	            "LGF_FIFO_DB"(
+	                          enqueue := FALSE,
+	                          dequeue := TRUE,
+	                          reset := FALSE,
+	                          clear := FALSE,
+	                          initialItem := "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent,
+	                          buffer := "MQTT_Internal".FIFO_QEUE.Buffer,
+	                          item := "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent,
+	                          error => #PopError,
+	                          status => #PopStatus,
+	                          subFunctionStatus => #PopSubStatus,
+	                          elementCount => #DummyCount,
+	                          isEmpty => #DummyEmpty
+	            );
+	            
+	            IF NOT #PopError THEN
+	                
+	                "LGF_FIFO_DB"(
+	                              enqueue := FALSE,
+	                              dequeue := FALSE,
+	                              reset := FALSE,
+	                              clear := FALSE,
+	                              initialItem := "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent,
+	                              buffer := "MQTT_Internal".FIFO_QEUE.Buffer,
+	                              item := "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent,
+	                              error => #PopError,
+	                              status => #PopStatus,
+	                              subFunctionStatus => #PopSubStatus,
+	                              elementCount => #DummyCount,
+	                              isEmpty => #DummyEmpty
+	                );
+	                
+	                "MQTT_Internal".FIFO_QEUE.PublishingActive := TRUE;
+	                "MQTT_Internal".FIFO_QEUE.RetryCounter := 0;
+	                
+	                // Prepare topic + payload bytes
+	                "MQTT_Internal".mqttTopicBytes := "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic;     // → then WSTRING conversion
+	                "MQTT_Internal".mqttPayloadBytes[0] := "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Payload;   // → byte representation
+	            END_IF;
+	        END_IF;
+	        
+	    ELSE
+	        // We are in the middle of publishing "CurrentPublishEvent"
+	        IF NOT "InstLMQTT_Client".busy OR "InstLMQTT_Client".busy THEN
+	            IF "InstLMQTT_Client".valid THEN
+	                // Successfully sent
+	                "MQTT_Internal".FIFO_QEUE.PublishingActive := FALSE;   // free to pop next entry
+	            ELSIF "InstLMQTT_Client".error THEN
+	                IF "MQTT_Internal".FIFO_QEUE.RetryCounter < 3 THEN
+	                    "MQTT_Internal".FIFO_QEUE.RetryCounter := "MQTT_Internal".FIFO_QEUE.RetryCounter + 1;
+	                    // retrigger publish again
+	                    #TriggerPublish := TRUE;  // rising edge
+	                ELSE
+	                    // give up on this message and move to next
+	                    "MQTT_Internal".FIFO_QEUE.PublishingActive := FALSE;
+	                    // optional: raise an alarm
+	                END_IF;
+	            END_IF;
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    
+	END_IF;
+END_FUNCTION
+

@@ -1,0 +1,31 @@
+﻿ORGANIZATION_BLOCK "Startup"
+TITLE = "Complete Restart"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	//Initialize MQTT Connection Parameters (Execute once) - handled Direct in DB Start Value
+	
+	"MQTT_Internal".subscribeStep := 0;
+	"MQTT_Internal".subscribeComplete := FALSE;
+	
+	// Connection parameters (adjust to your network)
+	    "MQTT_instance_Runtime".connParam.hwId := 64;                      // Network interface ID 
+	    "MQTT_instance_Runtime".connParam.connId := 1;                     // Connection ID
+	    "MQTT_instance_Runtime".connParam.broker := '192.168.188.90';      // MQTT Broker IP -- Schrieben IP adress in format xxx.yyy.zzz.kkk
+	    "MQTT_instance_Runtime".connParam."port" := 1883;                    // MQTT Broker Port
+	    
+	    "MQTT_instance_Runtime".username := STRING_TO_WSTRING('wattron');
+	    "MQTT_instance_Runtime".password := STRING_TO_WSTRING('wattron');
+	    
+	    // Enable MQTT client
+	    "MQTT_instance_Runtime".control.enable := TRUE;
+	    "MQTT_Internal".MQTT_MAIN_TOPIC := 'io-ctrl/s7/';
+	
+	    // Enable retain flag 
+	
+	    "MQTT_instance_Runtime".retain := TRUE;
+	    
+	  
+END_ORGANIZATION_BLOCK
+

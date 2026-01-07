@@ -1,0 +1,45 @@
+﻿FUNCTION "OUTPUT" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_OUTPUT 
+      "To Publish" : Array[0..7] of "LMQTT_Event";
+   END_VAR
+
+   VAR_TEMP 
+      i : Int;
+   END_VAR
+
+
+BEGIN
+	REGION // Map physical outputs to MQTT variables
+	    "Q0.0" := "MQTT_Internal".CurrentOutput[0] OR "I0.5" ;
+	    "Q0.1" := "MQTT_Internal".CurrentOutput[1];
+	    "Q0.2" := "MQTT_Internal".CurrentOutput[2];
+	    "Q0.3" := "MQTT_Internal".CurrentOutput[3];
+	    "Q0.4" := "MQTT_Internal".CurrentOutput[4];
+	    "Q0.5" := "MQTT_Internal".CurrentOutput[5];
+	    "Q0.6" := "MQTT_Internal".CurrentOutput[6];
+	    "Q0.7" := "MQTT_Internal".CurrentOutput[7];
+	END_REGION
+	
+	REGION // Detect state changes using edge detection
+	    // Input 0
+	    FOR #i := 0 TO 7 DO
+	        
+	        IF ("MQTT_Internal".CurrentOutput[#i] <> "MQTT_Internal".LastOutput[#i]) THEN
+	            
+	            "Build_Payload"(I_Nr := #i,
+	                            I_Status := "MQTT_Internal".CurrentOutput[#i],
+	                            "I_in/out" := TRUE,
+	                            Topic => #"To Publish"[#i].Topic,
+	                            Payload => #"To Publish"[#i].Payload,
+	                            TOD => #"To Publish"[#i]."DTL");
+	        ELSE
+	            #"To Publish"[#i].Topic := 'ignore';
+	            #"To Publish"[#i].Payload := 0;
+	        END_IF;
+	        "MQTT_Internal".LastOutput[#i] := "MQTT_Internal".CurrentOutput[#i];
+	    END_FOR;
+	END_REGION
+END_FUNCTION
+

@@ -1,0 +1,49 @@
+﻿FUNCTION "INPUT" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_OUTPUT 
+      "To Publish" : Array[0..7] of "LMQTT_Event";
+   END_VAR
+
+   VAR_TEMP 
+      i : Int;
+   END_VAR
+
+
+BEGIN
+	REGION // Map physical inputs to MQTT variables
+	    "MQTT_Internal".CurrentInput[0] := "I0.0";
+	    "MQTT_Internal".CurrentInput[1] := "I0.1";
+	    "MQTT_Internal".CurrentInput[2] := "I0.2";
+	    "MQTT_Internal".CurrentInput[3] := "I0.3";
+	    "MQTT_Internal".CurrentInput[4] := "I0.4";
+	    "MQTT_Internal".CurrentInput[5] := "I0.5";
+	    "MQTT_Internal".CurrentInput[6] := "I0.6";
+	    "MQTT_Internal".CurrentInput[7] := "I0.7";
+	    
+	    //ZUM TESTEN GLEICHZEIT ANDERUNG VON EINGANG AUSKOMMENTIEREN NUR:
+	    "MQTT_Internal".CurrentInput[0] :=  "MQTT_Internal".CurrentInput[1] :=  "MQTT_Internal".CurrentInput[2] := "MQTT_Internal".CurrentInput[3] := NOT "I0.1";
+	    
+	END_REGION
+	
+	REGION // Detect state changes using edge detection
+	    // Input 0
+	    FOR #i := 0 TO 7 DO
+	        
+	        IF ("MQTT_Internal".CurrentInput[#i] <> "MQTT_Internal".LastInput[#i]) THEN
+	            
+	            "Build_Payload"(I_Nr := #i,
+	                            I_Status := "MQTT_Internal".CurrentInput[#i],
+	                            "I_in/out" := FALSE,
+	                            Topic => #"To Publish"[#i].Topic,
+	                            Payload => #"To Publish"[#i].Payload,
+	                            TOD=>#"To Publish"[#i]."DTL");
+	        ELSE
+	            #"To Publish"[#i].Topic := 'ignore';
+	            #"To Publish"[#i].Payload := 0;
+	        END_IF;
+	        "MQTT_Internal".LastInput[#i] := "MQTT_Internal".CurrentInput[#i];
+	    END_FOR;
+	END_REGION
+END_FUNCTION
+

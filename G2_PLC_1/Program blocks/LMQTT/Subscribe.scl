@@ -1,0 +1,249 @@
+﻿FUNCTION "Subscribe" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	REGION //Subscribe Routine - Run only once at STARTUP , (OPTIONAL - VERIFY ALL SUBSCRIBED TOPICS WITH A "HELLO WORLD" MESSAGE)
+	    // Only run subscription routine once on startup
+	    IF NOT "MQTT_Internal".subscribeComplete AND "MQTT_instance_Runtime".output.valid THEN
+	        
+	        // State machine for subscribing to multiple topics
+	        CASE "MQTT_Internal".subscribeStep OF
+	            0: // Subscribe to Output 0 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic := "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/0/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 1;
+	                "MQTT_Internal".outputToPublish := -1;
+	                "MQTT_Internal".inputToPublish := -1;
+	                
+	            1: // Wait for Output 0 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 2;
+	                END_IF;
+	                
+	            2: // Subscribe to Output 1 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic :=  "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/1/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 3;
+	                
+	            3: // Wait for Output 1 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 4;
+	                END_IF;
+	                
+	            4: // Subscribe to Output 2 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic := "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/2/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 5;
+	                
+	            5: // Wait for Output 2 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 6;
+	                END_IF;
+	                
+	            6: // Subscribe to Output 3 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic := "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/3/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 7;
+	                
+	            7: // Wait for Output 3 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 8;
+	                END_IF;
+	                
+	            8: // Subscribe to Output 4 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic := "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/4/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 9;
+	                
+	            9: // Wait for Output 4 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 10;
+	                END_IF;
+	                
+	            10: // Subscribe to Output 5 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic :=  "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/5/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 11;
+	                
+	            11: // Wait for Output 5 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 12;
+	                END_IF;
+	                
+	            12: // Subscribe to Output 6 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic := "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/6/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 13;
+	                
+	            13: // Wait for Output 6 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 14;
+	                END_IF;
+	                
+	            14: // Subscribe to Output 7 control topic
+	                "MQTT_Internal".FIFO_QEUE.CurrentPublishEvent.Topic := "MQTT_Internal".mqttTopicBytes := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/7/set');
+	                "MQTT_instance_Runtime".control.subscribe := TRUE;
+	                "MQTT_Internal".subscribeStep := 15;
+	                
+	            15: // Wait for Output 7 subscription to complete
+	                IF "MQTT_instance_Runtime".output.done AND "MQTT_instance_Runtime".control.subscribe THEN
+	                    "MQTT_instance_Runtime".control.subscribe := FALSE;
+	                    "MQTT_Internal".subscribeStep := 16;  // Final state
+	                END_IF;
+	                
+	            16: // Publish Startup Status of Output 0 
+	                IF "MQTT_Internal".outputToPublish = 0 AND NOT "MQTT_Internal".publishInProgress  AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 17;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 0;
+	                END_IF;
+	                
+	            17: // Publish Startup Status OF Output 1
+	                IF "MQTT_Internal".outputToPublish = 1 AND NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004
+	                THEN
+	                    "MQTT_Internal".subscribeStep := 18;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 1;
+	                END_IF;
+	                
+	            18: // Publish Startup Status OF Output 2
+	                IF "MQTT_Internal".outputToPublish = 2 AND NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004  THEN
+	                    "MQTT_Internal".subscribeStep := 19;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 2;
+	                END_IF;
+	                
+	            19: // Publish Startup Status of Output 3
+	                IF "MQTT_Internal".outputToPublish = 3 AND NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004  THEN
+	                    "MQTT_Internal".subscribeStep := 21;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 3;
+	                END_IF;
+	                
+	            21: // Publish Startup Status of Output 4
+	                IF "MQTT_Internal".outputToPublish = 4 AND NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004  THEN
+	                    "MQTT_Internal".subscribeStep := 22;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 4;
+	                END_IF;
+	                
+	            22: // Publish Startup Status of Output 5
+	                IF "MQTT_Internal".outputToPublish = 5 AND NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004  THEN
+	                    "MQTT_Internal".subscribeStep := 23;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 5;
+	                END_IF;
+	                
+	            23: // Publish Startup Status of Output 6
+	                IF "MQTT_Internal".outputToPublish = 6 AND NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004  THEN
+	                    "MQTT_Internal".subscribeStep := 24;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 6;
+	                END_IF;
+	                
+	            24: // Publish Startup Status of Output 7
+	                IF "MQTT_Internal".outputToPublish = 7 AND NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004  THEN 
+	                    "MQTT_Internal".subscribeStep := 25;
+	                ELSE
+	                    "MQTT_Internal".outputPublishInProgress := TRUE;
+	                    "MQTT_Internal".outputToPublish := 7;
+	                END_IF;
+	                
+	            25: // Publish Startup Status of Output 0 
+	                IF "MQTT_Internal".inputToPublish = 0 AND NOT "MQTT_Internal".publishInProgress AND NOT "MQTT_Internal".outputPublishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 27;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 0;
+	                END_IF;
+	                
+	            27: // Publish Startup Status OF Output 1
+	                IF "MQTT_Internal".inputToPublish = 1 AND  NOT  "MQTT_Internal".publishInProgress AND NOT "MQTT_Internal".outputPublishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 29;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 1;
+	                END_IF;
+	                
+	                
+	            29: // Publish Startup Status OF Output 2
+	                IF "MQTT_Internal".inputToPublish = 2 AND  NOT  "MQTT_Internal".publishInProgress AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 30;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 2;
+	                END_IF;
+	                
+	            30: // Publish Startup Status of Output 3
+	                IF "MQTT_Internal".inputToPublish = 3 AND  NOT  "MQTT_Internal".publishInProgress  AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 31;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 3;
+	                END_IF;
+	                
+	            31: // Publish Startup Status of Output 4
+	                IF "MQTT_Internal".inputToPublish = 4 AND  NOT  "MQTT_Internal".publishInProgress  AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 32;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 4;
+	                END_IF;
+	                
+	            32: // Publish Startup Status of Output 5
+	                IF "MQTT_Internal".inputToPublish = 5 AND  NOT  "MQTT_Internal".publishInProgress  AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 33;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 5;
+	                END_IF;
+	                
+	            33: // Publish Startup Status of Output 6
+	                IF "MQTT_Internal".inputToPublish = 6 AND  NOT  "MQTT_Internal".publishInProgress  AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 34;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 6;
+	                END_IF;
+	                
+	            34: // Publish Startup Status of Output 7
+	                IF "MQTT_Internal".inputToPublish = 7 AND  NOT  "MQTT_Internal".publishInProgress  AND "MQTT_instance_Runtime".output.status = 16#7004 THEN
+	                    "MQTT_Internal".subscribeStep := 35;
+	                ELSE
+	                    "MQTT_Internal".publishInProgress := TRUE;
+	                    "MQTT_Internal".inputToPublish := 7;
+	                END_IF;
+	                
+	            35: // Subscription routine completed
+	                "MQTT_Internal".subscribeComplete := TRUE;  // Mark subscription routine as complete
+	                ;
+	                
+	        END_CASE;
+	        
+	        // Handle errors during subscription
+	        IF "MQTT_instance_Runtime".output.error THEN
+	            // Reset current operation and try again
+	            "MQTT_instance_Runtime".control.subscribe := FALSE;
+	           // "MQTT_Internal".subscribeStep := "MQTT_Internal".subscribeStep - 1;  // Go back one step to retry
+	        END_IF;
+	        
+	    END_IF;
+	END_REGION
+	
+END_FUNCTION
+

@@ -1,0 +1,15 @@
+﻿DocumentHash:
+  - FileName: LMQTT_Client.scl
+    Hash: nuugvkFhIJPMB8jTZtMCwZfr26QZGlbirYD4n0ozV08=
+LibraryMetaFileHash: 2KUKHGaK1ETXIG9DJyRPByVWnrmEmPG6OaBsV97itzY=
+LibraryVersion:
+  Guid: 1615b763-5ef7-4a89-b6d9-19304e721c1a
+  DependsOn:
+    - TypeName: LMQTT_typeConnParam
+      VersionNumber: 4.0.0
+    - TypeName: typeDiagnostics
+      VersionNumber: 1.0.0
+    - TypeName: LMQTT_ConvertToUtf8
+      VersionNumber: 3.0.0
+    - TypeName: IsIPAddress
+      VersionNumber: 1.0.0

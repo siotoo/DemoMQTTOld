@@ -1,0 +1,50 @@
+﻿FUNCTION "SetTimeOn" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      edge : Bool;
+      setTime {InstructionName := 'DTL'; LibVersion := '1.0'} : DTL;
+   END_VAR
+
+   VAR_OUTPUT 
+      dateTime {InstructionName := 'DTL'; LibVersion := '1.0'} : DTL;
+      accessOn : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      "temp-retvalRD" : Int;
+      "temp-retvalWR" : Int;
+      "temp-dateTime" {InstructionName := 'DTL'; LibVersion := '1.0'} : DTL;
+   END_VAR
+
+
+BEGIN
+	//*****Programmierung von Einschaltzeiten*****
+	//Jeden Tag von Montag bis Freitag zwischen 9:00 Uhr und 9:15 Uhr erhält die Variable "accessOn" das Signal "True".
+	// 1) Das aktuelle Datum und die aktuelle Uhrzeit wird aus der CPU-Uhr gelesen.
+	// 2) Abfrage, ob der Wochentag zwischen 2 (Montag) und 6 (Freitag) liegt.
+	// 3) Abfrage, ob die Stunde zwischen neunter und zehnter Stunde liegt.
+	// 4) Abfrage, ob die Minute zwischen 0 und 15 ist.
+	//**********************************************************************************************************************************
+	//*****Programming of turn on time*****
+	//Every day Monday to Friday between 9:00 o´clock and 9:15 o´clock the variable "accessOn" receives the signal "True".
+	// 1) The actual date and the actual time will be red from the CPU clock.
+	// 2) Request, whether the day of week is between 2 (Monday) and 6 (Friday).
+	// 3) Request, whether the hour is between ninth and tenth hour.
+	// 4) Request, whether the minute is between 0 and 15. Otherwise jump to End.
+	
+	IF #edge = true THEN
+	    #"temp-retvalWR" := WR_SYS_T(#setTime);
+	END_IF;
+	
+	#"temp-retvalRD" := RD_SYS_T(#"temp-dateTime"); //1)
+	#dateTime := #"temp-dateTime";
+	
+	//Setze Ausgang "accessOn" auf "True", wenn die Verknüpfung erfüllt ist.
+	//Set the output "accessOn" to "True", if the combination is successful.
+	#accessOn := #"temp-dateTime".WEEKDAY >= 2 AND #"temp-dateTime".WEEKDAY <= 6 AND //2)
+	#"temp-dateTime".HOUR >= 9 AND #"temp-dateTime".HOUR <= 10 AND //3)
+	#"temp-dateTime".MINUTE >= 0 AND #"temp-dateTime".MINUTE <= 15;//4)
+	
+END_FUNCTION
+

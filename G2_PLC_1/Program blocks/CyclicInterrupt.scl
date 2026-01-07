@@ -1,0 +1,20 @@
+﻿ORGANIZATION_BLOCK "CyclicInterrupt"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	REGION
+	    IF (NOT "MQTT_Internal".subscribeComplete) AND NOT ( "MQTT_instance_Runtime".output.status = 16#9000 ) THEN
+	        "Subscribe"();
+	    END_IF;
+	    
+	    IF "MQTT_instance_Runtime".output.status = 16#9000 THEN
+	        "MQTT_Internal".subscribeComplete := FALSE;
+	        "MQTT_Internal".subscribeStep := 0;
+	    END_IF;
+	    
+	END_REGION
+	
+	
+END_ORGANIZATION_BLOCK
+

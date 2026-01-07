@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <SW.Types.PlcStruct ID="0">
+    <AttributeList>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="None">
+    <Member Name="hwId" Datatype="HW_ANY">
+      <Comment>
+        <MultiLanguageText Lang="en-US">Hardware identifier of the interface. 0: interface is selected automatically</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="connId" Datatype="CONN_OUC">
+      <Comment>
+        <MultiLanguageText Lang="en-US">Unique connection identifier (1..4095)</MultiLanguageText>
+      </Comment>
+      <StartValue>1</StartValue>
+    </Member>
+    <Member Name="broker" Datatype="String">
+      <Comment>
+        <MultiLanguageText Lang="en-US">Hostname or IP address of broker</MultiLanguageText>
+      </Comment>
+    </Member>
+    <Member Name="port" Datatype="UInt">
+      <Comment>
+        <MultiLanguageText Lang="en-US">Port on the broker</MultiLanguageText>
+      </Comment>
+      <StartValue>1883</StartValue>
+    </Member>
+    <Member Name="tls" Datatype="Struct">
+      <Comment>
+        <MultiLanguageText Lang="en-US">Parameters for TLS encryption</MultiLanguageText>
+      </Comment>
+      <Member Name="enableTls" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="en-US">TRUE: Enables TLS, FALSE: disable TLS</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="validateServerIdentity" Datatype="Bool">
+        <Comment>
+          <MultiLanguageText Lang="en-US">TRUE: Validate server certificate, FALSE: No validation of server certificate</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="brokerCert" Datatype="UDInt">
+        <Comment>
+          <MultiLanguageText Lang="en-US">ID of the broker's certificate in TIA Portal</MultiLanguageText>
+        </Comment>
+      </Member>
+      <Member Name="clientCert" Datatype="UDInt">
+        <Comment>
+          <MultiLanguageText Lang="en-US">ID of the client's certificate in TIA Portal</MultiLanguageText>
+        </Comment>
+      </Member>
+    </Member>
+    <Member Name="keepAlive" Datatype="UInt">
+      <Comment>
+        <MultiLanguageText Lang="en-US">Keepalive mechanism for MQTT in seconds. 0: disabled.</MultiLanguageText>
+      </Comment>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <Name>LMQTT_typeConnParam</Name>
+      <Namespace />
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text>Specifies connection parameters for the mqtt connection</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>de-DE</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text>LMQTT_typeConnParams</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>de-DE</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Types.PlcStruct>
+</Document>

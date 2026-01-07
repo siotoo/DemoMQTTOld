@@ -1,0 +1,8 @@
+﻿LibraryType:
+  Guid: 8c2665e3-7f7a-414d-8b14-f4e523635993
+LibraryVersion:
+  VersionNumber: 3.0.0
+  Author: Siemens Industry Online Support
+  IsDefault: true
+  Comment:
+    en-US: New block interface with major improvements

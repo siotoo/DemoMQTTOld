@@ -1,0 +1,89 @@
+﻿FUNCTION "MQTT_CALLBACK" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	REGION // Check if we received a new MQTT message
+	    IF "MQTT_instance_Runtime".recivedMsgStatus <> "MQTT_Internal".lastReceivedStatus THEN
+	        // Process the received command
+	        IF "MQTT_instance_Runtime".recivedMsgDataLen > 0 THEN
+	            // Check topic for Output 0
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/0/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[0] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[0] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            // Check topic for Output 1
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/1/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[1] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[1] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            // Check topic for Output 2
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/2/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[2] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[2] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            // Check topic for Output 3
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/3/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[3] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[3] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            // Check topic for Output 4
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/4/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[4] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[4] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            // Check topic for Output 5
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/5/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[5] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[5] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            // Check topic for Output 6
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/6/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[6] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[6] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            // Check topic for Output 7
+	            IF "MQTT_instance_Runtime".recivedTopic = STRING_TO_WSTRING(CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := 'do/7/set')) THEN
+	                IF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#31 THEN  // ASCII '1'
+	                    "MQTT_Internal".CurrentOutput[7] := TRUE;
+	                ELSIF "MQTT_instance_Runtime".recivedMsgPayload[0] = 16#30 THEN  // ASCII '0'
+	                    "MQTT_Internal".CurrentOutput[7] := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	        END_IF;
+	        
+	        // Update the last received status
+	        "MQTT_Internal".lastReceivedStatus := "MQTT_instance_Runtime".recivedMsgStatus;
+	    END_IF;
+	END_REGION
+END_FUNCTION
+

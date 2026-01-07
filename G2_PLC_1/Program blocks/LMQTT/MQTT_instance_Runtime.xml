@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V20" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="control" Datatype="Struct">
+      <Member Name="enable" Datatype="Bool">
+        <StartValue>true</StartValue>
+      </Member>
+      <Member Name="publish" Datatype="Bool" />
+      <Member Name="subscribe" Datatype="Bool" />
+      <Member Name="unsubscribe" Datatype="Bool" />
+    </Member>
+    <Member Name="output" Datatype="Struct">
+      <Member Name="valid" Datatype="Bool" />
+      <Member Name="done" Datatype="Bool" />
+      <Member Name="busy" Datatype="Bool" />
+      <Member Name="error" Datatype="Bool" />
+      <Member Name="status" Datatype="Word" />
+    </Member>
+    <Member Name="diagonstics" Datatype="&quot;typeDiagnostics&quot;" />
+    <Member Name="connParam" Datatype="&quot;LMQTT_typeConnParam&quot;">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="hwId" Datatype="HW_ANY">
+            <StartValue>64</StartValue>
+          </Member>
+          <Member Name="connId" Datatype="CONN_OUC">
+            <StartValue>1</StartValue>
+          </Member>
+          <Member Name="broker" Datatype="String">
+            <StartValue>'192.168.188.90'</StartValue>
+          </Member>
+          <Member Name="port" Datatype="UInt">
+            <StartValue>1883</StartValue>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="clientIdentifier" Datatype="WString[20]">
+      <AttributeList>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <StartValue>WSTRING#'1200G2'</StartValue>
+    </Member>
+    <Member Name="username" Datatype="WString[20]">
+      <StartValue>WSTRING#'wattron'</StartValue>
+    </Member>
+    <Member Name="password" Datatype="WString[20]">
+      <StartValue>WSTRING#'wattron'</StartValue>
+    </Member>
+    <Member Name="willTopic" Datatype="WString[20]">
+      <StartValue>WSTRING#'will_online'</StartValue>
+    </Member>
+    <Member Name="willMsgPayload" Datatype="Array[0..99] of Byte" />
+    <Member Name="willMsgLen" Datatype="UInt" />
+    <Member Name="qos" Datatype="USInt" />
+    <Member Name="mqttTopic" Datatype="WString[100]" />
+    <Member Name="publishMsgPayload" Datatype="Array[0..999] of Byte" />
+    <Member Name="publishMsgLen" Datatype="UDInt" />
+    <Member Name="retain" Datatype="Bool" />
+    <Member Name="recivedTopic" Datatype="WString[200]" />
+    <Member Name="recivedMsgPayload" Datatype="Array[0..999] of Byte" />
+    <Member Name="recivedMsgDataLen" Datatype="UDInt" />
+    <Member Name="recivedMsgStatus" Datatype="USInt" />
+  </Section>
+</Sections></Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>MQTT_instance_Runtime</Name>
+      <Namespace />
+      <Number>1</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>de-DE</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="3" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>de-DE</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

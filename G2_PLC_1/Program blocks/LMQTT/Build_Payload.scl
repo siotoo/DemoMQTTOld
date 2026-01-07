@@ -1,0 +1,52 @@
+﻿FUNCTION "Build_Payload" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      I_Nr : Int;   // Topic Number to Publish
+      I_Status : Bool;   // Current Variable Status
+      "I_in/out" : Bool;   // FALSE = DI | TRUE = DO
+   END_VAR
+
+   VAR_OUTPUT 
+      Topic : String;   // Full Topic Format
+      Payload : Byte;   // Variable Status in Byte with ASCI Code
+      "TOD" {InstructionName := 'DTL'; LibVersion := '1.0'} : DTL;
+   END_VAR
+
+   VAR_TEMP 
+      tmp1 : Bool;
+      settime {InstructionName := 'DTL'; LibVersion := '1.0'} : DTL;
+      tmp : Bool;
+   END_VAR
+
+   VAR CONSTANT 
+      s_di : String := 'di/';
+      s_do : String := 'do/';
+      s_val : String := '/val';
+   END_VAR
+
+
+BEGIN
+	    #Topic := 'ignore';
+	    IF NOT #"I_in/out" THEN
+	        #Topic := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := #s_di);
+	    ELSE
+	        #Topic := CONCAT(IN1 := "MQTT_Internal".MQTT_MAIN_TOPIC, IN2 := #s_do); 
+	    END_IF;
+	    #Topic := CONCAT(IN1 := #Topic, IN2 := RIGHT(IN:=INT_TO_STRING(#I_Nr), L:= 1) );
+	    #Topic := CONCAT(IN1 := #Topic, IN2 := #s_val);
+	    
+	    // Convert boolean to byte array for payload
+	    IF #I_Status THEN
+	        #Payload := 49;  // ASCII '1'
+	    ELSE
+	        #Payload := 48;  // ASCII '0'
+	    END_IF;
+	    
+	    "SetTimeOn"(edge:=#tmp1,
+	                setTime:=#settime,
+	                       dateTime=>#TOD,
+	                       accessOn=>#tmp);
+	    
+END_FUNCTION
+

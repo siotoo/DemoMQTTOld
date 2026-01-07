@@ -1,0 +1,8 @@
+﻿LibraryType:
+  Guid: 0ddb49b5-404d-49c6-ad47-6a9a9ab99007
+LibraryVersion:
+  VersionNumber: 4.0.0
+  Author: Online Support
+  IsDefault: true
+  Comment:
+    en-US: Combined broker hostname and IP address into one parameter and assigned default values
